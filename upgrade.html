@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make it dynamic — City Care Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="index.html">City Care Clinic</a>
+  <nav class="nav" aria-label="Main"><a href="app.html">Back to app</a></nav>
+</div></header>
+<main class="container" style="max-width:720px;padding:48px 20px">
+  <h1>Do you want to make this DYNAMIC?</h1>
+  <p>Right now, everything you create, edit or delete is saved only in this browser's localStorage. Clear the browser and the data is gone; another user on another computer sees none of it.</p>
+  <h2>What a dynamic version means</h2>
+  <p>A Python (Flask) backend with a PostgreSQL database, real logins for many users, and a live server — so every receptionist, doctor and patient works on the same live data from anywhere.</p>
+  <h2>Upgrade steps</h2>
+  <ol>
+    <li>Move each module's data into PostgreSQL tables (patients, appointments, invoices, and so on) with proper keys and relations.</li>
+    <li>Build a Flask (or Django) API with endpoints that mirror the storage functions: list, get, create, update, remove.</li>
+    <li>Replace the functions in data.js with fetch() calls to that API — the screens stay exactly the same.</li>
+    <li>Add real authentication: hashed passwords, sessions or tokens, and role-based access for receptionist, doctor and patient.</li>
+    <li>Deploy on a live server with HTTPS and daily database backups.</li>
+  </ol>
+  <p><a class="btn btn-primary" href="app.html">Back to the demo</a></p>
+</main>
+<footer class="site-footer"><div class="container">Demo software. Data stays in your browser.</div></footer>
+</body>
+</html>

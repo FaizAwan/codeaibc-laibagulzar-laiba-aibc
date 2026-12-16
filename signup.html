@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — City Care Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="container" style="max-width:440px;padding:48px 20px">
+  <h1>Sign up</h1>
+  <p>Demo signup — nothing is sent anywhere and no card details are collected.</p>
+  <form id="sform">
+    <label class="field"><span>Clinic name</span><input name="clinic" required></label>
+    <label class="field" style="margin-top:12px"><span>Your email</span><input name="email" type="email" required></label>
+    <label class="field" style="margin-top:12px"><span>Plan</span><select name="plan"><option>Clinic plan — PKR 6,000 / month</option></select></label>
+    <p class="err" id="serr" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Create demo account</button>
+    <p style="margin-top:14px"><a href="login.html">Already registered? Log in</a></p>
+  </form>
+</main>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('sform').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.clinic.value.trim() || !f.email.value.trim()) { document.getElementById('serr').textContent = 'Please fill in all fields.'; return; }
+  DB.create('tenants', { name: f.clinic.value, planId: 1, ownerEmail: f.email.value, status: 'Active' });
+  location.href = 'app.html';
+});
+</script>
+</body>
+</html>

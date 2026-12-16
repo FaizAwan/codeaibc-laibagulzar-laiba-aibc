@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — City Care Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="index.html">City Care Clinic</a>
+  <nav class="nav" aria-label="Main">
+    <a href="about.html">About</a><a href="features.html">Features</a>
+    <a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact Us</a><a href="app.html">Open app</a>
+  </nav>
+</div></header>
+<main class="container" style="padding:48px 20px;max-width:640px">
+  <h1>Contact Us</h1>
+  <p>Messages sent here are stored in the demo only.</p>
+  <form id="cform">
+    <div class="form-grid">
+      <label class="field"><span>Your name *</span><input name="name" required></label>
+      <label class="field"><span>Email *</span><input name="email" type="email" required></label>
+    </div>
+    <label class="field" style="margin-top:14px"><span>Subject *</span><input name="subject" required></label>
+    <label class="field" style="margin-top:14px"><span>Message *</span><textarea name="body" rows="4" required></textarea></label>
+    <p class="err" id="cerr" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</main>
+<footer class="site-footer"><div class="container">Demo software. Data stays in your browser.</div></footer>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  try {
+    DB.create('messages', { name: f.name.value, email: f.email.value, subject: f.subject.value, body: f.body.value, status: 'New' });
+    f.reset(); document.getElementById('cerr').textContent = '';
+    alert('Thank you. Your message was saved to the demo inbox.');
+  } catch (err) { document.getElementById('cerr').textContent = err.message; }
+});
+</script>
+</body>
+</html>

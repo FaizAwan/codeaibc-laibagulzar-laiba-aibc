@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — City Care Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="container" style="max-width:440px;padding:48px 20px">
+  <h1>Log in</h1>
+  <p>Demo login — no real passwords are collected.</p>
+  <form id="lform">
+    <label class="field"><span>Role</span>
+      <select name="role">
+        <option>Receptionist</option><option>Doctor</option><option>Patient</option><option>Super admin</option>
+      </select>
+    </label>
+    <label class="field" style="margin-top:12px"><span>Username</span><input name="user" value="demo"></label>
+    <label class="field" style="margin-top:12px"><span>Password (any)</span><input name="pass" type="password" value="demo"></label>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Log in</button>
+    <p style="margin-top:14px"><a href="signup.html">Need an account? Sign up</a></p>
+  </form>
+</main>
+<script>
+document.getElementById('lform').addEventListener('submit', e => {
+  e.preventDefault();
+  const role = e.target.role.value;
+  sessionStorage.setItem('role', role);
+  location.href = role === 'Super admin' ? 'app.html#/tenants' : 'app.html';
+});
+</script>
+</body>
+</html>

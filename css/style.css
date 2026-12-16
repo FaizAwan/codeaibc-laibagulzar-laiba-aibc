@@ -1,0 +1,83 @@
+/* Hallmark stamp: dealt direction — calm clinic teal, Inter, one idea per screen.
+   Critique: sidebar-grouped CRUD app; no gradients, tokens only. */
+:root {
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --text: #1c2b33;
+  --muted: #5d6f7a;
+  --border: #d9e2e6;
+  --primary: #0f766e;
+  --primary-ink: #ffffff;
+  --accent: #b45309;
+  --success: #166534;
+  --warning: #92400e;
+  --error: #b91c1c;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(28, 43, 51, 0.08);
+  --font: "Inter", system-ui, sans-serif;
+  --label-size: 0.875rem;
+}
+html, body { overflow-x: clip; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font); color: var(--text);
+  background: var(--bg); font-size: 16px; line-height: 1.55;
+}
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; line-height: 1.2; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-header .container { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 12px 20px; }
+.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.brand svg { color: var(--primary); }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); padding: 10px 12px; border-radius: var(--radius); font-size: var(--label-size); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--primary); background: #e6efee; }
+.btn { display: inline-block; font: inherit; border: 1px solid transparent; border-radius: var(--radius); padding: 10px 18px; cursor: pointer; text-decoration: none; text-align: center; }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-outline { background: var(--surface); color: var(--primary); border-color: var(--primary); }
+.btn-danger { background: var(--error); color: #fff; }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+.btn:hover { filter: brightness(1.05); }
+.hero { padding: 72px 0 56px; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 18ch; }
+.hero p { color: var(--muted); max-width: 52ch; font-size: 1.05rem; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+footer.site-footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: var(--label-size); }
+/* App shell */
+.app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.sidebar { background: #10262b; color: #cfe3e0; padding: 16px 12px; overflow-y: auto; }
+.sidebar a { display: block; color: #cfe3e0; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: var(--label-size); }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar .group-label { font-size: 0.8rem; color: #7fa39d; margin: 14px 12px 4px; }
+.main { padding: 20px 24px 48px; min-width: 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.banner { background: #fdf3e3; border: 1px solid var(--accent); color: var(--warning); padding: 14px 16px; border-radius: var(--radius); margin-bottom: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.kpis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.kpi .num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+table.data { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table.data th, table.data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.925rem; }
+table.data th { font-weight: 600; color: var(--muted); font-size: var(--label-size); }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.toolbar input, .toolbar select { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); }
+.pager { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.form-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: var(--label-size); color: var(--muted); }
+input, select, textarea { font: inherit; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius); width: 100%; }
+.err { color: var(--error); font-size: 0.8rem; min-height: 1em; }
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(28,43,51,0.45); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.dialog { background: var(--surface); border-radius: var(--radius); max-width: 640px; width: 100%; padding: 22px; max-height: 85vh; overflow: auto; }
+.toast { position: fixed; bottom: 18px; right: 18px; background: var(--text); color: #fff; padding: 12px 16px; border-radius: var(--radius); box-shadow: var(--shadow); z-index: 60; }
+.toast.error { background: var(--error); }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e6efee; color: var(--primary); font-size: 0.8rem; }
+.tag.cancelled { background: #fee2e2; color: var(--error); }
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 260px; transform: translateX(-100%); transition: transform 250ms ease-out; z-index: 40; }
+  .sidebar.open { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,2 +1,5 @@
-# codeaibc-laibagulzar-laiba-aibc
-laiba aibc by laiba gulzar
+# laiba aibc
+
+Built by **laiba gulzar** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/laibagulzar/laiba-aibc/
